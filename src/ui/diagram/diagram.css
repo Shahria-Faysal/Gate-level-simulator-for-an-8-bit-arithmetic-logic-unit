@@ -1,0 +1,251 @@
+/*
+ * Styles for the ALU architecture diagram.
+ * Every state is a data attribute set from the engine's signal values:
+ *   data-state  "1" | "0" | "X"            a wire's value (X = not evaluated yet)
+ *   data-status "pending" | "active" | "done" | "static"   a block's stage
+ *   data-tone   how a wire is drawn
+ * Green = logic 1. Amber = the selected path and the stage being evaluated.
+ */
+
+.alu-diagram {
+  display: block;
+}
+
+.alu-diagram text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--color-bench-300);
+}
+
+.alu-diagram .title {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--color-bench-100);
+}
+
+.alu-diagram .label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  fill: var(--color-bench-400);
+}
+
+.alu-diagram .note {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  fill: var(--color-bench-500);
+}
+
+.alu-diagram .op-name {
+  font-size: 10.5px;
+  fill: var(--color-bench-200);
+}
+
+.alu-diagram .op-code {
+  font-size: 9.5px;
+  fill: var(--color-bench-500);
+}
+
+/* ---------- blocks ---------- */
+
+.alu-diagram .block {
+  fill: var(--color-bench-900);
+  stroke: var(--color-bench-600);
+  stroke-width: 1;
+}
+.alu-diagram .block[data-status="pending"] {
+  stroke: var(--color-bench-700);
+}
+.alu-diagram .block[data-status="done"],
+.alu-diagram .block[data-status="static"] {
+  stroke: var(--color-bench-500);
+}
+.alu-diagram .block[data-status="active"] {
+  stroke: var(--color-amber);
+  stroke-width: 1.6;
+}
+.alu-diagram .block[data-status="active"][data-playing="true"] {
+  animation: stage-pulse 1.2s ease-in-out infinite;
+}
+
+.alu-diagram .block-head {
+  fill: var(--color-bench-800);
+}
+
+.alu-diagram .status-dot {
+  fill: var(--color-bench-700);
+}
+.alu-diagram .status-dot[data-status="done"],
+.alu-diagram .status-dot[data-status="static"] {
+  fill: var(--color-signal);
+}
+.alu-diagram .status-dot[data-status="active"] {
+  fill: var(--color-amber);
+}
+
+/* ---------- bits ---------- */
+
+.alu-diagram .cell {
+  fill: var(--color-bench-950);
+  stroke: var(--color-bench-600);
+  stroke-width: 1;
+}
+.alu-diagram .cell[data-state="1"] {
+  fill: var(--color-signal-dim);
+  stroke: var(--color-signal);
+}
+.alu-diagram .cell[data-state="X"] {
+  fill: none;
+  stroke: var(--color-bench-700);
+  stroke-dasharray: 2 2;
+}
+
+.alu-diagram .cell-text {
+  text-anchor: middle;
+}
+.alu-diagram .cell-text[data-state="1"] {
+  fill: var(--color-signal);
+  font-weight: 600;
+}
+.alu-diagram .cell-text[data-state="0"] {
+  fill: var(--color-bench-400);
+}
+.alu-diagram .cell-text[data-state="X"] {
+  fill: var(--color-bench-600);
+}
+
+.alu-diagram .lamp {
+  fill: var(--color-bench-800);
+  stroke: var(--color-bench-600);
+  stroke-width: 1;
+}
+.alu-diagram .lamp[data-state="1"] {
+  fill: var(--color-amber);
+  stroke: var(--color-amber);
+}
+/* A flag holding 1 is data, so it is green. Amber stays for the decoder's select lines. */
+.alu-diagram .lamp[data-testid^="flag-"][data-state="1"] {
+  fill: var(--color-signal);
+  stroke: var(--color-signal);
+}
+.alu-diagram .lamp[data-state="X"] {
+  fill: none;
+  stroke: var(--color-bench-700);
+  stroke-dasharray: 2 2;
+}
+.alu-diagram .lamp[data-state="sel"] {
+  fill: var(--color-amber);
+  stroke: var(--color-amber);
+}
+
+/* ---------- full-adder cells ---------- */
+
+.alu-diagram .fa {
+  fill: var(--color-bench-850);
+  stroke: var(--color-bench-600);
+  stroke-width: 1;
+}
+.alu-diagram .fa[data-state="X"] {
+  stroke: var(--color-bench-700);
+  stroke-dasharray: 2 2;
+}
+
+/* ---------- wires ---------- */
+
+.alu-diagram .wire {
+  fill: none;
+  stroke: var(--color-bench-600);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.alu-diagram .wire[data-tone="static"] {
+  stroke: var(--color-bench-500);
+}
+.alu-diagram .wire[data-tone="pending"] {
+  stroke: var(--color-bench-700);
+  stroke-dasharray: 3 3;
+}
+.alu-diagram .wire[data-tone="ready"] {
+  stroke: var(--color-bench-400);
+}
+.alu-diagram .wire[data-tone="selected"] {
+  stroke: var(--color-amber);
+  stroke-width: 2;
+}
+.alu-diagram .wire[data-tone="high"] {
+  stroke: var(--color-signal);
+  stroke-width: 1.6;
+}
+.alu-diagram .wire[data-tone="low"] {
+  stroke: var(--color-bench-500);
+}
+
+.alu-diagram .junction {
+  fill: var(--color-bench-500);
+}
+.alu-diagram .junction[data-tone="selected"] {
+  fill: var(--color-amber);
+}
+.alu-diagram .junction[data-tone="pending"] {
+  fill: var(--color-bench-700);
+}
+.alu-diagram .junction[data-tone="ready"] {
+  fill: var(--color-bench-400);
+}
+
+@keyframes stage-pulse {
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alu-diagram .block[data-status="active"][data-playing="true"] {
+    animation: none;
+  }
+}
+
+/* ---------- legend (HTML, under the diagram) ---------- */
+
+.diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--color-bench-400);
+}
+.diagram-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  border: 1px solid var(--color-bench-600);
+  border-radius: 2px;
+}
+.legend-swatch[data-kind="one"] {
+  background: var(--color-signal-dim);
+  border-color: var(--color-signal);
+}
+.legend-swatch[data-kind="zero"] {
+  background: var(--color-bench-950);
+}
+.legend-swatch[data-kind="unknown"] {
+  border-style: dashed;
+  border-color: var(--color-bench-600);
+}
+.legend-swatch[data-kind="path"] {
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--color-amber);
+  border-radius: 0;
+}
+.legend-swatch[data-kind="stage"] {
+  border-color: var(--color-amber);
+}

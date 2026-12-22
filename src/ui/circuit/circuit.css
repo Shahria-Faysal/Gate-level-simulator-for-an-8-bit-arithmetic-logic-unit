@@ -1,0 +1,295 @@
+/*
+ * Styles for the gate-level circuit.
+ * Every state is a data attribute set from the engine's values:
+ *   wire / badge   data-state "1" | "0" | "X"     (X = its gate has not executed yet)
+ *   gate           data-status pending | next | active | done,  data-out "1" | "0" | "X"
+ * Green = logic 1. Amber = the gate the latest event executed (solid) and the
+ * gate the next event will execute (dashed).
+ */
+
+.circuit {
+  display: block;
+}
+
+.circuit text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--color-bench-300);
+}
+.circuit .stage-title {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--color-bench-100);
+}
+.circuit .stage-note,
+.circuit .caption {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--color-bench-500);
+}
+.circuit .sig-name {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  fill: var(--color-bench-400);
+}
+.circuit .terminal-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  fill: var(--color-bench-300);
+}
+
+/* ---------- stages ---------- */
+
+.circuit .stage {
+  fill: var(--color-bench-900);
+  stroke: var(--color-bench-700);
+  stroke-width: 1;
+}
+.circuit .stage[data-status="done"] {
+  stroke: var(--color-bench-500);
+}
+.circuit .stage[data-status="active"] {
+  stroke: var(--color-amber);
+  stroke-width: 1.5;
+}
+.circuit .stage-dot {
+  fill: var(--color-bench-700);
+}
+.circuit .stage-dot[data-status="done"] {
+  fill: var(--color-signal);
+}
+.circuit .stage-dot[data-status="active"] {
+  fill: var(--color-amber);
+}
+
+/* ---------- wires ---------- */
+
+.circuit .wire {
+  fill: none;
+  stroke: var(--color-bench-700);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.circuit .wire[data-state="X"] {
+  stroke-dasharray: 3 3;
+}
+.circuit .wire[data-state="0"] {
+  stroke: var(--color-bench-500);
+}
+.circuit .wire[data-state="1"] {
+  stroke: var(--color-signal);
+  stroke-width: 1.9;
+}
+.circuit .wire[data-carry="true"] {
+  stroke-width: 2.2;
+}
+.circuit .wire[data-carry="true"][data-state="1"] {
+  stroke-width: 2.8;
+}
+
+.circuit .wire-halo {
+  fill: none;
+  stroke-width: 8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+.circuit .wire-halo[data-focus="active"] {
+  stroke: var(--color-amber);
+}
+.circuit .wire-halo[data-focus="selected"] {
+  stroke: var(--color-bench-200);
+  opacity: 0.22;
+}
+
+.circuit .junction {
+  fill: var(--color-bench-500);
+}
+.circuit .junction[data-state="1"] {
+  fill: var(--color-signal);
+}
+.circuit .junction[data-state="X"] {
+  fill: var(--color-bench-700);
+}
+
+/* ---------- gates ---------- */
+
+.circuit .gate {
+  cursor: pointer;
+}
+.circuit .gate-hit {
+  fill: transparent;
+}
+.circuit .gate-body {
+  fill: var(--color-bench-950);
+  stroke: var(--color-bench-600);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.circuit .gate-arc {
+  fill: none;
+  stroke: var(--color-bench-600);
+  stroke-width: 1.4;
+}
+.circuit .gate-stub {
+  fill: none;
+  stroke: var(--color-bench-600);
+  stroke-width: 1.4;
+}
+
+.circuit .gate[data-status="pending"] .gate-body,
+.circuit .gate[data-status="pending"] .gate-arc,
+.circuit .gate[data-status="pending"] .gate-stub {
+  stroke: var(--color-bench-700);
+}
+.circuit .gate[data-status="next"] .gate-body {
+  stroke: var(--color-amber);
+  stroke-dasharray: 3 2;
+}
+.circuit .gate[data-status="next"] .gate-arc {
+  stroke: var(--color-amber);
+}
+.circuit .gate[data-status="done"] .gate-body,
+.circuit .gate[data-status="done"] .gate-arc,
+.circuit .gate[data-status="done"] .gate-stub {
+  stroke: var(--color-bench-400);
+}
+.circuit .gate[data-status="active"] .gate-body,
+.circuit .gate[data-status="active"] .gate-arc {
+  stroke: var(--color-amber);
+  stroke-width: 2.4;
+}
+.circuit .gate[data-status="active"] .gate-stub {
+  stroke: var(--color-amber);
+}
+/* A gate that has executed is filled by its output value. */
+.circuit .gate[data-status="done"][data-out="1"] .gate-body,
+.circuit .gate[data-status="active"][data-out="1"] .gate-body {
+  fill: var(--color-signal-dim);
+}
+
+.circuit .gate-focus {
+  fill: none;
+  stroke: var(--color-bench-100);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2;
+  opacity: 0;
+}
+.circuit .gate[data-selected="true"] .gate-focus {
+  opacity: 1;
+}
+
+.circuit .gate-type {
+  text-anchor: middle;
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--color-bench-300);
+  pointer-events: none;
+}
+.circuit .gate[data-status="pending"] .gate-type {
+  fill: var(--color-bench-600);
+}
+.circuit .gate-eq {
+  text-anchor: middle;
+  font-size: 8.5px;
+  fill: var(--color-bench-300);
+  pointer-events: none;
+}
+
+/* ---------- value badges ---------- */
+
+.circuit .badge {
+  fill: var(--color-bench-950);
+  stroke: var(--color-bench-600);
+  stroke-width: 1;
+}
+.circuit .badge[data-state="1"] {
+  fill: var(--color-signal-dim);
+  stroke: var(--color-signal);
+}
+.circuit .badge[data-state="X"] {
+  fill: var(--color-bench-950);
+  stroke: var(--color-bench-700);
+  stroke-dasharray: 2 2;
+}
+.circuit .badge-text {
+  text-anchor: middle;
+  font-size: 9px;
+}
+.circuit .badge-text[data-state="1"] {
+  fill: var(--color-signal);
+  font-weight: 600;
+}
+.circuit .badge-text[data-state="0"] {
+  fill: var(--color-bench-400);
+}
+.circuit .badge-text[data-state="X"] {
+  fill: var(--color-bench-600);
+}
+
+/* ---------- legend (HTML, under the diagram) ---------- */
+
+.circuit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--color-bench-400);
+}
+.circuit-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.circuit-swatch {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  border: 1.5px solid var(--color-bench-400);
+  border-radius: 2px;
+  background: var(--color-bench-950);
+}
+.circuit-swatch[data-kind="pending"] {
+  border-color: var(--color-bench-700);
+  border-style: dashed;
+}
+.circuit-swatch[data-kind="done"] {
+  border-color: var(--color-bench-400);
+}
+.circuit-swatch[data-kind="done-one"] {
+  border-color: var(--color-bench-400);
+  background: var(--color-signal-dim);
+}
+.circuit-swatch[data-kind="active"] {
+  border-color: var(--color-amber);
+  border-width: 2.5px;
+}
+.circuit-swatch[data-kind="next"] {
+  border-color: var(--color-amber);
+  border-style: dashed;
+}
+.circuit-swatch[data-kind="wire-one"] {
+  height: 0;
+  border: 0;
+  border-top: 2.5px solid var(--color-signal);
+  border-radius: 0;
+  background: none;
+}
+.circuit-swatch[data-kind="wire-zero"] {
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--color-bench-500);
+  border-radius: 0;
+  background: none;
+}
+.circuit-swatch[data-kind="wire-x"] {
+  height: 0;
+  border: 0;
+  border-top: 2px dashed var(--color-bench-600);
+  border-radius: 0;
+  background: none;
+}

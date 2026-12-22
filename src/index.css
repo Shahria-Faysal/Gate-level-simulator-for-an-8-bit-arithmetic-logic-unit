@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * "bench" is a neutral charcoal ramp (950 darkest -> 100 lightest).
+ * Colour carries meaning, not decoration:
+ *   signal  green  = logic 1 / data present
+ *   amber          = what the circuit has selected, and the stage being evaluated
+ *   danger  red    = invalid input
+ */
+@theme static {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --color-bench-950: #141618;
+  --color-bench-900: #1a1d1f;
+  --color-bench-850: #1f2326;
+  --color-bench-800: #262b2e;
+  --color-bench-700: #343a3f;
+  --color-bench-600: #454d53;
+  --color-bench-500: #5f6a72;
+  --color-bench-400: #8b969e;
+  --color-bench-300: #aeb7bd;
+  --color-bench-200: #ccd2d6;
+  --color-bench-100: #e6e9eb;
+
+  --color-signal: #5fe08a;
+  --color-signal-dim: #17432a;
+  --color-amber: #f0b03a;
+  --color-amber-dim: #4a3510;
+  --color-danger: #ef6a58;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-bench-200);
+    background-color: var(--color-bench-950);
+    /* Circuit-grid paper: fine 24px grid with a stronger line every 120px. */
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  /* Phosphor glow for lit digits. */
+  .glow-signal {
+    text-shadow: 0 0 10px rgb(95 224 138 / 0.5);
+  }
+  .glow-amber {
+    text-shadow: 0 0 10px rgb(240 176 58 / 0.45);
+  }
+}
